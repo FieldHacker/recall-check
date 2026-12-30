@@ -15,6 +15,14 @@ test('the example memory gives the facts back', async () => {
   assert.equal(r.ok, true, JSON.stringify(r));
 });
 
+test('--json prints the report instead of the text summary', () => {
+  const output = execFileSync(process.execPath, [at('../recall-check.mjs'), '--only', 'direct', '--json'], { encoding: 'utf8' });
+  assert.deepEqual(JSON.parse(output), {
+    ok: true,
+    results: [{ who: 'direct', right: quiz.facts.length, of: quiz.facts.length, missed: [] }],
+  });
+});
+
 test('an assistant that forgets fails, one that could not be asked is not counted', async () => {
   const forgot = await recallCheck({ config, quiz, here, only: ['claude'], ask: async () => ({ got: {} }) });
   assert.deepEqual([forgot.ok, forgot.results[0].right], [false, 0]);

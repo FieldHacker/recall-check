@@ -10,6 +10,11 @@ then asks each assistant for them and scores the answers. A fact that changed on
     node recall-check.mjs --only claude,codex               # ask the real assistants (uses your plan)
     node recall-check.mjs --config examples/official-memory.json   # the official MCP memory server (downloads it)
 
+For CI, run `node recall-check.mjs --json` to print the report as a single JSON object:
+`{"ok":true,"results":[{"who":"direct","right":10,"of":10,"missed":[]}]}`.
+The flag changes only the report format. Exit codes stay the same: 0 for a pass, 1 for a failed check,
+and 2 for an error such as a missing config file. Errors still go to stderr.
+
 Needs Node 20 or newer. Asking `claude` or `codex` needs that command installed and signed in. Exit code 0 means every
 assistant that could be asked got at least 9 of 10. If a command isn't on your PATH, set `RECALL_CHECK_CLAUDE` or
 `RECALL_CHECK_CODEX` to its full path.

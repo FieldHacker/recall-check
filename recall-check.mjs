@@ -208,7 +208,7 @@ async function main(argv) {
   const at = k => { const i = argv.indexOf(k); return i < 0 ? '' : argv[i + 1] || ''; };
   const file = resolve(at('--config') || join(HERE, 'examples/notes.json'));
   const report = await recallCheck({ config: load(file), here: dirname(file), quiz: load(resolve(at('--facts') || join(HERE, 'facts.json'))), only: at('--only') ? at('--only').split(',') : undefined });
-  console.log(lines(report).join('\n'));
+  console.log(argv.includes('--json') ? JSON.stringify(report) : lines(report).join('\n'));
   return report.ok ? 0 : 1;
 }
 
